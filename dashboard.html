@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Dashboard | CurrículoFlow</title>
+
+    <link rel="stylesheet" href="css/dashboard.css" />
+  </head>
+  <body>
+    <header class="header">
+      <a href="dashboard.html" class="logo"> Currículo<span>Flow</span> </a>
+
+      <div class="perfil">
+        <div class="avatar" id="avatar">?</div>
+        <span id="nomePerfil">Carregando...</span>
+      </div>
+    </header>
+
+    <div class="layout" id="painel" hidden>
+      <aside class="sidebar">
+        <span class="menu-titulo">MENU PRINCIPAL</span>
+
+        <nav>
+          <a href="dashboard.html" class="ativo"> Painel </a>
+
+          <a href="#curriculos"> Meus currículos </a>
+
+          <a href="editor.html"> Novo currículo </a>
+
+          <a href="precos.html">Planos e preços</a>
+        </nav>
+
+        <button id="btnSair" class="sair">Sair da conta</button>
+      </aside>
+
+      <main class="conteudo">
+        <section class="boas-vindas">
+          <span class="tag">SEU ESPAÇO PROFISSIONAL</span>
+
+          <h1 id="saudacao">Olá!</h1>
+
+          <p>Gerencie sua carreira em um só lugar.</p>
+        </section>
+
+        <section class="estatisticas">
+          <article class="stat-card">
+            <span>Currículos salvos</span>
+            <h2 id="totalCurriculos">—</h2>
+            <p>Seus documentos profissionais</p>
+          </article>
+
+          <article class="stat-card">
+
+    <span>Seu plano</span>
+
+    <h2 id="planoAtual">—</h2>
+
+    <p id="limiteCurriculos">Carregando...</p>
+
+    <a href="precos.html" class="btn-upgrade">
+    Conhecer planos
+</a>
+
+</article>
+
+<article class="stat-card">
+
+    <span>Inteligência artificial</span>
+
+    <h2 id="consumoIA">—</h2>
+
+    <div class="barra-consumo">
+
+        <div id="progressoIA"></div>
+
+    </div>
+
+    <p>Gerações utilizadas hoje</p>
+
+</article>
+
+          <article class="stat-card">
+            <span>Status da conta</span>
+            <h2 class="verde">Ativa</h2>
+            <p>Você está conectado</p>
+          </article>
+        </section>
+
+<section class="assinatura-card">
+
+    <div class="assinatura-topo">
+
+        <div>
+            <span class="assinatura-label">
+                MINHA ASSINATURA
+            </span>
+
+            <h2 id="assinaturaNome">
+                Carregando...
+            </h2>
+        </div>
+
+        <span id="assinaturaStatus"
+              class="assinatura-status">
+            ...
+        </span>
+
+    </div>
+
+    <div class="assinatura-preco">
+
+        <strong id="assinaturaValor">
+            R$ 0,00
+        </strong>
+
+        <span>/ mês</span>
+
+    </div>
+
+    <div class="assinatura-info">
+
+        <span>Validade do acesso</span>
+
+        <strong id="assinaturaValidade">
+            --
+        </strong>
+
+    </div>
+
+    <a href="precos.html"
+       class="assinatura-upgrade"
+       id="assinaturaUpgrade">
+
+        Conhecer plano Pro
+
+    </a>
+
+    <button id="cancelarAssinatura"
+            class="assinatura-cancelar"
+            hidden
+            disabled>
+
+        Cancelar renovação
+
+    </button>
+
+    <p id="assinaturaMensagem"></p>
+
+</section>
+
+        <section id="curriculos">
+          <div class="section-header">
+            <h2>Meus currículos</h2>
+
+            <a href="editor.html" class="btn-primary"> + Novo currículo </a>
+          </div>
+
+          <div id="listaCurriculos" class="lista-curriculos"></div>
+
+          <p id="statusCurriculos" aria-live="polite"></p>
+
+          <div class="estado-vazio" id="estadoVazio" hidden>
+            <div class="documento">📄</div>
+
+            <h3>Crie seu primeiro currículo</h3>
+
+            <p>Seu próximo passo profissional começa aqui.</p>
+
+            <a href="editor.html" class="btn-primary"> Criar currículo </a>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <p id="statusPainel" role="status">Verificando sua sessão...</p>
+
+    <script src="js/dashboard.js"></script>
+  </body>
+</html>

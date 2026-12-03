@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Editor | CurrículoFlow</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/editor.css" />
+  </head>
+  <body>
+    <header>
+      <nav class="container navbar">
+        <a href="index.html" class="logo"> Currículo<span>Flow.</span> </a>
+
+        <div class="acoes-editor">
+
+    <a href="dashboard.html" class="btn-voltar">
+        Meu painel
+    </a>
+
+    <button class="btn-salvar" id="salvarCurriculo" disabled>
+        Salvar currículo
+    </button>
+
+    <button class="btn" id="baixarPDF">
+        Baixar PDF
+    </button>
+
+</div>
+      </nav>
+    </header>
+
+    <main class="editor-layout">
+      <!-- FORMULÁRIO -->
+
+      <aside class="painel-editor">
+        <h1>Crie seu currículo</h1>
+
+        <p class="subtitulo">Preencha seus dados e acompanhe o resultado.</p>
+        <section class="grupo">
+
+    <h2>Identificação do documento</h2>
+
+    <label for="tituloCurriculo">
+        Título do currículo
+    </label>
+
+    <input
+        type="text"
+        id="tituloCurriculo"
+        placeholder="Ex: Currículo de Desenvolvedor"
+        maxlength="150"
+    />
+
+    <p id="statusSalvar" aria-live="polite"></p>
+
+</section>
+
+        <section class="grupo">
+          <h2>01. Dados pessoais</h2>
+
+          <label for="nome">Nome completo</label>
+          <input type="text" id="nome" placeholder="Seu nome completo" />
+
+          <label for="cargo">Cargo desejado</label>
+          <input type="text" id="cargo" placeholder="Ex: Desenvolvedor Web" />
+
+          <label for="email">E-mail</label>
+          <input type="email" id="email" placeholder="seu@email.com" />
+
+          <label for="telefone">Telefone</label>
+          <input type="tel" id="telefone" placeholder="(00) 00000-0000" />
+
+          <label for="cidade">Cidade e estado</label>
+          <input type="text" id="cidade" placeholder="Fortaleza - CE" />
+        </section>
+
+        <section class="grupo">
+          <h2>02. Resumo profissional</h2>
+
+          <label for="resumo">Sobre você</label>
+
+          <textarea
+            id="resumo"
+            rows="5"
+            placeholder="Descreva seus objetivos e qualidades profissionais..."
+          ></textarea>
+
+          <button class="btn-ia" id="melhorarIA">✦ Melhorar com IA</button>
+
+          <p id="statusIA" aria-live="polite"></p>
+        </section>
+
+        <section class="grupo">
+          <h2>03. Experiência profissional</h2>
+
+          <label for="experiencia">Suas experiências</label>
+
+          <textarea
+            id="experiencia"
+            rows="6"
+            placeholder="Empresa, cargo, período e atividades realizadas..."
+          ></textarea>
+        </section>
+
+        <section class="grupo">
+          <h2>04. Formação acadêmica</h2>
+
+          <label for="formacao">Escolaridade e formação</label>
+
+          <textarea
+            id="formacao"
+            rows="4"
+            placeholder="Instituição, curso e ano de conclusão..."
+          ></textarea>
+        </section>
+
+        <section class="grupo">
+          <h2>05. Habilidades</h2>
+
+          <label for="habilidades">Competências</label>
+
+          <textarea
+            id="habilidades"
+            rows="4"
+            placeholder="Comunicação, informática, inglês..."
+          ></textarea>
+        </section>
+
+        <section class="grupo">
+          <h2>06. Idiomas</h2>
+
+          <label for="idiomas">Idiomas e níveis</label>
+
+          <textarea
+            id="idiomas"
+            rows="3"
+            placeholder="Português - Nativo"
+          ></textarea>
+        </section>
+
+        <section class="grupo">
+          <h2>07. Personalização</h2>
+
+          <label>Cor principal</label>
+
+          <div class="cores">
+            <button
+              class="cor"
+              data-cor="#2563eb"
+              aria-label="Azul"
+              style="background: #2563eb"
+            ></button>
+
+            <button
+              class="cor"
+              data-cor="#166534"
+              aria-label="Verde"
+              style="background: #166534"
+            ></button>
+
+            <button
+              class="cor"
+              data-cor="#111827"
+              aria-label="Preto"
+              style="background: #111827"
+            ></button>
+
+            <button
+              class="cor"
+              data-cor="#7e22ce"
+              aria-label="Roxo"
+              style="background: #7e22ce"
+            ></button>
+
+            <button
+              class="cor"
+              data-cor="#991b1b"
+              aria-label="Vermelho"
+              style="background: #991b1b"
+            ></button>
+          </div>
+        </section>
+      </aside>
+
+      <!-- VISUALIZAÇÃO -->
+
+      <section class="painel-preview">
+        <div class="preview-topo">
+          <span>VISUALIZAÇÃO EM TEMPO REAL</span>
+          <span>Formato A4</span>
+        </div>
+
+        <article id="folha-curriculo">
+          <div class="cabecalho-cv">
+            <h1 id="cv-nome">Seu nome</h1>
+
+            <h2 id="cv-cargo">Cargo desejado</h2>
+
+            <div class="contatos">
+              <span id="cv-email"></span>
+              <span id="cv-telefone"></span>
+              <span id="cv-cidade"></span>
+            </div>
+          </div>
+
+          <section class="secao-cv">
+            <h3>Resumo profissional</h3>
+
+            <p id="cv-resumo">Seu resumo profissional aparecerá aqui.</p>
+          </section>
+
+          <section class="secao-cv">
+            <h3>Experiência profissional</h3>
+
+            <p id="cv-experiencia">Suas experiências aparecerão aqui.</p>
+          </section>
+
+          <section class="secao-cv">
+            <h3>Formação acadêmica</h3>
+
+            <p id="cv-formacao">Sua formação aparecerá aqui.</p>
+          </section>
+
+          <section class="secao-cv">
+            <h3>Habilidades</h3>
+
+            <p id="cv-habilidades">Suas habilidades aparecerão aqui.</p>
+          </section>
+
+          <section class="secao-cv">
+            <h3>Idiomas</h3>
+
+            <p id="cv-idiomas">Seus idiomas aparecerão aqui.</p>
+          </section>
+        </article>
+      </section>
+    </main>
+
+    <script src="js/editor.js"></script>
+  </body>
+</html>
