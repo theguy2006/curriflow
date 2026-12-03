@@ -1,0 +1,395 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --azul: #2563eb;
+    --azul-escuro: #1d4ed8;
+    --texto: #0f172a;
+    --cinza: #64748b;
+    --fundo: #f8fafc;
+    --borda: #e2e8f0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* NAVEGAÇÃO */
+
+header {
+    background: white;
+    border-bottom: 1px solid var(--borda);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 80px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+}
+
+.logo span {
+    color: var(--azul);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* BOTÕES */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--azul);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 13px 22px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.btn:hover {
+    background: var(--azul-escuro);
+    transform: translateY(-2px);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-grande {
+    padding: 18px 25px;
+    font-size: 15px;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 85vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 70px;
+    padding: 80px 0;
+}
+
+.tag {
+    display: inline-block;
+    color: var(--azul);
+    background: #dbeafe;
+    padding: 8px 13px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 4.5vw, 64px);
+    line-height: 1.1;
+    letter-spacing: -3px;
+    margin: 25px 0;
+}
+
+.hero h1 span {
+    color: var(--azul);
+}
+
+.hero-texto > p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: var(--cinza);
+    margin-bottom: 30px;
+}
+
+.hero small {
+    display: block;
+    color: var(--cinza);
+    font-size: 12px;
+    margin-top: 16px;
+}
+
+/* EXEMPLO DE CURRÍCULO */
+
+.preview {
+    background: linear-gradient(135deg, #dbeafe, #eff6ff);
+    border-radius: 25px;
+    padding: 45px;
+    display: flex;
+    justify-content: center;
+}
+
+.curriculo {
+    background: white;
+    width: 100%;
+    max-width: 380px;
+    padding: 35px;
+    border-radius: 4px;
+    box-shadow: 0 20px 50px #1e3a8a20;
+    transform: rotate(-3deg);
+    transition: 0.4s;
+}
+
+.curriculo:hover {
+    transform: rotate(0deg);
+}
+
+.curriculo h2 {
+    font-size: 24px;
+    color: #1e3a8a;
+}
+
+.curriculo h3 {
+    font-size: 12px;
+    text-transform: uppercase;
+    margin: 22px 0 8px;
+    color: #1e3a8a;
+}
+
+.curriculo p,
+.curriculo strong {
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.curriculo p {
+    color: var(--cinza);
+}
+
+.curriculo hr {
+    border: none;
+    height: 2px;
+    background: var(--azul);
+    margin: 18px 0;
+}
+
+.habilidades {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.habilidades span {
+    background: #eff6ff;
+    color: #1e40af;
+    font-size: 10px;
+    padding: 5px 9px;
+    border-radius: 4px;
+}
+
+/* RECURSOS */
+
+.secao {
+    padding: 90px 0;
+    text-align: center;
+    scroll-margin-top: 80px;
+}
+
+.secao > h2 {
+    font-size: clamp(28px, 4vw, 40px);
+    letter-spacing: -1.5px;
+    margin: 20px 0 45px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.card {
+    background: white;
+    border: 1px solid var(--borda);
+    border-radius: 18px;
+    padding: 35px;
+    text-align: left;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px #0f172a0d;
+}
+
+.numero {
+    color: var(--azul);
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.card h3 {
+    font-size: 20px;
+    margin: 20px 0 12px;
+}
+
+.card p {
+    color: var(--cinza);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* PREÇOS */
+
+.planos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    max-width: 800px;
+    margin: auto;
+}
+
+.plano {
+    display: flex;
+    flex-direction: column;
+}
+
+.plano h2 {
+    font-size: 40px;
+    margin: 10px 0;
+}
+
+.plano ul {
+    list-style: none;
+    margin: 25px 0;
+    flex: 1;
+}
+
+.plano li {
+    padding: 12px 0;
+    font-size: 14px;
+    color: var(--cinza);
+}
+
+.plano li::before {
+    content: "✓";
+    color: var(--azul);
+    font-weight: 700;
+    margin-right: 10px;
+}
+
+.premium {
+    border: 2px solid var(--azul);
+}
+
+/* RODAPÉ */
+
+footer {
+    border-top: 1px solid var(--borda);
+    padding: 40px 0;
+    background: white;
+}
+
+footer .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+footer p {
+    font-size: 13px;
+    color: var(--cinza);
+}
+
+/* ANIMAÇÕES */
+
+.revelar {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s, transform 0.7s;
+}
+
+.revelar.visivel {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 800px) {
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        text-align: center;
+        padding: 60px 0;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .nav-links > a:not(.btn) {
+        display: none;
+    }
+
+    .cards,
+    .planos {
+        grid-template-columns: 1fr;
+    }
+
+    .preview {
+        padding: 30px;
+    }
+
+    footer .container {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+    }
+
+    .revelar {
+        opacity: 1;
+        transform: none;
+    }
+}
